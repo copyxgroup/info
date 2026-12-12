@@ -18,29 +18,70 @@
 <section class="founder"><img src="assets/doktorka-novakova.jpg" alt="MUDr. Tereza Nováková s lahvičkou Vitalis Reset a citátem o ochranném štítu"><div><p class="eyebrow">PŘÍBĚH PRODUKTU</p><h2>Proč gynekoložka vytvořila Vitalis Reset?</h2><blockquote>„Každý měsíc za mnou chodily ženy se stejnou stížností: ‚Paní doktorko, sprchuji se, používám intimní mýdlo, měním si spodní prádlo, a zápach se vrací.‘ Mnohé slyšely, že jde o nedostatečnou hygienu. Tak to nebylo. [...] Proto jsem vytvořila Vitalis Reset pro působení zevnitř. Užívá se jedna kapsle denně, nic se neaplikuje.“</blockquote><b>MUDr. Tereza Nováková</b><p>Gynekoložka, tvůrkyně složení Vitalis Reset</p></div></section>
 <section class="reviews" id="reviews"><p class="eyebrow">HODNOCENÍ</p><h2>Zkušenosti zákaznic a hodnocení produktu</h2><div class="carousel"><div class="carousel__track" tabindex="0" aria-label="Galerie zákaznic s Vitalis Reset"><figure class="carousel__slide"><img src="assets/depoimento-01.jpg" alt="Zákaznice usmívá se s lahvičkou Vitalis Reset ve svých rukou" loading="lazy" decoding="async"></figure><figure class="carousel__slide"><img src="assets/depoimento-02.jpg" alt="Zákaznice drží lahvičku Vitalis Reset při každodenní péči" loading="lazy" decoding="async"></figure><figure class="carousel__slide"><img src="assets/depoimento-03.jpg" alt="Zákaznice v interiéru drží lahvičku Vitalis Reset" loading="lazy" decoding="async"></figure><figure class="carousel__slide"><img src="assets/depoimento-04.jpg" alt="Zákaznice se smíchem drží lahvičku Vitalis Reset" loading="lazy" decoding="async"></figure></div><button class="carousel__btn carousel__btn--prev" type="button" aria-label="Předchozí snímek">‹</button><button class="carousel__btn carousel__btn--next" type="button" aria-label="Další snímek">›</button><div class="carousel__dots" role="group" aria-label="Navigace galerie"></div></div><div class="carousel carousel--quotes"><div class="carousel__track" tabindex="0" aria-label="Hodnocení zákaznic"><figure class="carousel__slide t-card"><p>„Lidi, jen ten, kdo už zažil nejistotu z vlastního zápachu, ví, jak to dokáže sežrat hlavu. I po sprše jsem měla obavy, jako bych nikdy neměla klid. Začala jsem víc pečovat o své intimní zdraví a zařadila Vitalis Reset do rutiny. Dnes se sebou cítím mnohem lépe. Je to pocit svobody, který ani nedokážu slovy! ❤️“</p><cite>Lucie H. · Praha</cite></figure><figure class="carousel__slide t-card"><p>„Hledala jsem něco, co zapadne do mé intimní péče, a Vitalis Reset jsem zařadila do své každodenní rutiny.“</p><cite>Petra Dvořáková · Brno</cite></figure><figure class="carousel__slide t-card"><p>„Po čtyřicítce jsem si začala všímat změn v intimní oblasti, o kterých mi nikdo neříkal. Sucho mě hodně trápilo, hlavně při intimním styku. Proto jsem začala hledat informace a lépe pečovat o sebe. Během toho jsem poznala Vitalis Reset a ráda jsem ji zařadila do své rutiny.“</p><cite>Jana Kučerová · Ostrava</cite></figure><figure class="carousel__slide t-card"><b>Každý den se cítím jistější.</b><p>„Měla jsem velkou nejistotu kvůli zápachu, hlavně po dni mimo domov. Začala jsem víc pečovat o sebe a poznala jsem Vitalis Reset. Líbí se mi na ní praktičnost! ❤️“</p><cite>Markéta Kolářová · Plzeň</cite></figure><figure class="carousel__slide t-card"><b>Každodenní péče zevnitř.</b><p>„Byla jsem tak nejistá, že jsem se vyhýbala blízkosti s manželem. Rozhodla jsem se věnovat intimnímu zdraví víc a zařadila Vitalis do rutiny. Tuhle péči o sebe si užívám!“</p><cite>Eva Procházková · Olomouc</cite></figure><figure class="carousel__slide t-card"><b>Každodenní péče zevnitř.</b><p>„Užívám ho každý den bez vynechání, po 20 dnech jsem přestala myslet na to 'dole' haha, jaké uvolnění.“</p><cite>Veronika Šimková · Liberec</cite></figure><figure class="carousel__slide t-card"><b>Zařadila jsem ji do své rutiny.</b><p>„Po menopauze mě trápila opakovaná kandidóza a problémy se suchem, tento produkt mi zachránil život!! Jsem vděčná.“</p><cite>Hana Veselá · České Budějovice</cite></figure></div><button class="carousel__btn carousel__btn--prev" type="button" aria-label="Předchozí hodnocení">‹</button><button class="carousel__btn carousel__btn--next" type="button" aria-label="Další hodnocení">›</button><div class="carousel__dots" role="group" aria-label="Navigace hodnocení"></div></div><p class="fine">Svědectví zveřejněná na oficiální stránce značky, přeložená do češtiny.</p><p><b>4,8 z 5 · 540 hodnocení</b></p><p class="fine">Hodnocení a zkušenosti převzaté ze stránky produktu. Individuální zkušenosti se liší.</p></section>
 <script>
-  (function() {
-    document.addEventListener("DOMContentLoaded", function() {
-      const urlParams = new URLSearchParams(window.location.search);
-      if (Array.from(urlParams).length === 0) return;
-      document.querySelectorAll("a").forEach(link => {
-        try {
-          const href = link.getAttribute("href");
+(function () {
+  function appendCurrentParams(targetUrl) {
+    if (!targetUrl || targetUrl.startsWith('#') || targetUrl.startsWith('javascript:')) {
+      return targetUrl;
+    }
 
-          if (!href || href.startsWith("#") || href.startsWith("javascript:")) return;
+    const currentParams = new URLSearchParams(window.location.search);
+    if (!currentParams.toString()) return targetUrl;
 
-          const linkUrl = new URL(href, window.location.origin);
+    let url;
+    try {
+      url = new URL(targetUrl, window.location.origin);
+    } catch (e) {
+      return targetUrl;
+    }
 
-          urlParams.forEach((value, key) => {
-            if (!linkUrl.searchParams.has(key)) {
-              linkUrl.searchParams.set(key, value);
-            }
-          });
-          link.setAttribute("href", linkUrl.toString());
-        } catch (e) {
-        }
-      });
+    currentParams.forEach((value, key) => {
+      if (value && !url.searchParams.has(key)) {
+        url.searchParams.set(key, value);
+      }
     });
-  })();
+
+    return url.toString();
+  }
+
+  function syncCheckoutLinks() {
+    // 1. Atualiza o data-checkout dos 3 kits para que o app.js já puxe a URL com parâmetros
+    document.querySelectorAll('.kit[data-checkout]').forEach((kit) => {
+      kit.dataset.checkout = appendCurrentParams(kit.dataset.checkout);
+    });
+
+    // 2. Atualiza todos os links externos (incluindo o #buyButton)
+    document.querySelectorAll('a[href]').forEach((link) => {
+      const href = link.getAttribute('href');
+      if (href && !href.startsWith('#') && !href.startsWith('javascript:')) {
+        link.href = appendCurrentParams(href);
+      }
+    });
+  }
+
+  // Roda assim que o DOM estiver pronto
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncCheckoutLinks);
+  } else {
+    syncCheckoutLinks();
+  }
+
+  // Garante os parâmetros na troca de kit e no exato instante do clique no #buyButton
+  document.addEventListener('click', function (event) {
+    const kitBtn = event.target.closest('.kit');
+    if (kitBtn) {
+      setTimeout(syncCheckoutLinks, 0);
+      return;
+    }
+
+    const buyBtn = event.target.closest('#buyButton, a[href*="go.livicare.store"]');
+    if (buyBtn) {
+      const currentHref = buyBtn.getAttribute('href');
+      if (currentHref) {
+        buyBtn.href = appendCurrentParams(currentHref);
+      }
+    }
+  }, true);
+})();
 </script>
 <section class="ingredient-intro" id="ingredients"><h2>5 složek. 3 směry podpory. 1 kapsle denně.</h2><p>Seznamte se se složkami, které značka vyzdvihuje ve složení Vitalis Reset.</p></section><section class="ingredients"><article><img src="assets/ingrediente-nac.webp" alt="Bílý prášek v laboratorní kompozici — NAC" loading="lazy" decoding="async"><b>NAC — 200 mg</b><h3>1. SMĚR: PŮSOBENÍ NA OCHRANNOU VRSTVU</h3><p>Rozrušuje vrstvu, kde se schovávají bakterie odpovědné za zápach.</p></article><article><img src="assets/ingrediente-cranberry.webp" alt="Čerstvé brusinky s zelenými listy" loading="lazy" decoding="async"><b>Brusinky — 240 mg</b><h3>2. SMĚR: PODPORA PROTI NÁVRATU</h3><p>Znesnadňuje, aby se bakterie znovu přichycovaly na stěnách intimní a močové soustavy.</p></article><article><img src="assets/ingrediente-vitamina-c.webp" alt="Vitamin C s pomeranči a listy" loading="lazy" decoding="async"><b>Vitamin C — 60 mg</b><h3>3. SMĚR: PODPORA PŮSOBENÍ NA VRSTVU</h3><p>Posiluje účinek NAC a pomáhá udržovat intimní prostředí kyselé.</p></article><article><img src="assets/ingrediente-inulina.webp" alt="Inulin s kořeny cikorie" loading="lazy" decoding="async"><b>Inulin — 500 mg</b><h3>4. SMĚR: VÝŽIVA PROSPĚŠNÝCH BAKTERIÍ</h3><p>Vyživuje prospěšné střevní bakterie, které sousedí s intimní oblastí.</p></article><article><img src="assets/ingrediente-lactulose.webp" alt="Laktulóza ve zlatých kapkách" loading="lazy" decoding="async"><b>Laktulóza — 500 mg</b><h3>5. SMĚR: PODPORA LAKTOBACILŮ</h3><p>Vyživuje laktobacily, bakterie, které drží pH na místě a zápach neutrální.</p></article></section>
 <section class="formula-image"><img src="assets/vitalis-cs-05.png" alt="Infografika Vitalis Reset se složkami"></section>
