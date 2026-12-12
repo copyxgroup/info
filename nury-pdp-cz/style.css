@@ -107,3 +107,7 @@
 .cookie-consent__actions button{border:1px solid #a9bfbb;border-radius:6px;background:#fff;color:#17413e;padding:10px 12px;font:700 12px/1.2 Arial,sans-serif;cursor:pointer}
 .cookie-consent__actions #cookieAccept{background:var(--coral);border-color:var(--coral);color:#fff}
 @media(max-width:560px){.cookie-consent{left:10px;right:10px;bottom:90px;display:block;padding:15px}.cookie-consent__actions{margin-top:12px}.cookie-consent__actions button{flex:1;padding:11px 8px;font-size:11px}}
+
+/* Aumenta em 30% o botão de compra da barra fixa. */
+@media(max-width:850px){.sticky-buy a{font-size:19.5px;padding:16.9px 22.1px}}
+@media(max-width:520px){.sticky-buy a{font-size:15.6px;padding:15.6px 16.9px}}
