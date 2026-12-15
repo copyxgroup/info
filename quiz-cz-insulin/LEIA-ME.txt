@@ -1,0 +1,5 @@
+Quiz tcheco — WL_CZ
+
+Envie quiz-cz/ e assets/ juntas para a raiz do site; abra /quiz-cz/. Imagens WebP são pré-carregadas em segundo plano com baixa prioridade.
+Tracking Supabase: funil WL_CZ, tabela quiz_tracking; configure CORS e RLS INSERT. A chave em tracking.js é pública anon. Não inclua chaves secretas no navegador.
+Checkout: exige Edge Function Stripe, domínio publicado cadastrado e métodos de carteira habilitados na Stripe. A sessão e o formulário são preparados ao chegar à oferta.
