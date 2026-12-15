@@ -1,0 +1,13 @@
+Quiz tcheco — pacote para hospedagem estática
+
+Conteúdo:
+- quiz-cz/index.html: entrada do funil no slug /quiz-cz/
+- quiz-cz/quiz-cz.js e localized.css: lógica e estilos do quiz
+- assets/: imagens, fontes e bundle de estilos necessários
+
+Envio ao servidor:
+Extraia o conteúdo deste ZIP na raiz pública do site, preservando as pastas assets/ e quiz-cz/.
+A URL esperada será https://SEU-DOMINIO/quiz-cz/.
+
+Checkout:
+O front-end chama a Edge Function Supabase já configurada no código. A chave secreta Stripe não está incluída neste pacote. Antes de cobrar em produção, confirme a configuração da função, CORS para o domínio publicado e a URL de retorno de sucesso.
