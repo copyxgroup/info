@@ -1,0 +1,18 @@
+Quiz BR — Segredo da Insulina / WL_BR
+
+Estrutura: index.html + assets/ (bundle React compilado). O tracking do funil continua no bundle, que envia page_view e checkout_click para quiz_tracking (Supabase, funil WL_BR).
+
+Meta Pixel — pixel.js
+- Pixel: 989448883965506
+- PageView em todas as etapas (com o parâmetro step): entrada, idade, tipo_corpo, areas_corpo, conteudo, medicacao_custo, nome, impacto_peso, tentativas, dificuldade, obstaculos, medicacao, objetivos, inchaco, metodo, peso_atual, altura, peso_alvo, rotina, sono, meta, compromisso, resultado_desejado, analise, resultado, depoimentos, resumo, oferta.
+- Eventos personalizados por etapa: QuizEtapa01 ... QuizEtapa28, com os parâmetros step, step_number, step_key, step_title e funnel. Cada um pode virar conversão personalizada no Gerenciador de Eventos.
+- InitiateCheckout: dispara uma única vez no clique do botão que leva ao checkout da Cakto (última etapa), com value 37, currency BRL, content_name "Segredo da Insulina", content_ids ["segredo-da-insulina"], num_items 1.
+- O quiz não expõe os passos em API pública; o pixel intercepta o fetch para quiz_tracking para saber a etapa atual, sem alterar o bundle.
+- Bots, crawlers e navegadores automatizados são ignorados (navigator.webdriver + user agent).
+- PageView usa fbq("trackSingle", ...) porque o pixel deduplica PageView enviado por fbq("track", ...) no mesmo carregamento.
+
+CSP
+O index.html libera connect.facebook.net (script-src, connect-src, img-src), www.facebook.com (img-src) e mantém pay.cakto.com.br em form-action. Se a hospedagem enviar CSP própria, repita essas liberações, senão o pixel é bloqueado.
+
+Publicação
+Basta publicar index.html, pixel.js e assets/ juntos. Nada mais precisa ser alterado no bundle. Para desativar o pixel, remova a linha de pixel.js do index.html.
