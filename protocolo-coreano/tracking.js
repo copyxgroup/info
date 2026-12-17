@@ -48,8 +48,28 @@
     return `${url.origin}${url.pathname}${safe.size ? `?${safe}` : ""}`;
   }
 
+  function firePixelEvent(stepKey, funnelName) {
+    if (typeof window.fbq !== "function") return;
+    const funnel = funnelName || FUNNEL;
+    if (stepKey === "29_initiate_checkout") {
+      window.fbq("track", "InitiateCheckout", {
+        content_name: funnel,
+        content_category: "quiz",
+        value: 37.0,
+        currency: "BRL"
+      });
+      return;
+    }
+    window.fbq("trackCustom", "QuizStep", {
+      step: stepKey.slice(0, 2),
+      step_key: stepKey,
+      funnel: funnel
+    });
+  }
+
   window.trackStep = function (stepKey, funnelName) {
     if (!stepKey) return Promise.resolve();
+    firePixelEvent(stepKey, funnelName);
     return fetch(`${SUPABASE_URL}/rest/v1/quiz_tracking`, {
       method: "POST",
       keepalive: true,
